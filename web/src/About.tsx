@@ -1,13 +1,24 @@
 export function About() {
     return <><div className="page">
         <div className="about">
+            <div className="card-frame">
             <h1 className="section">About Synth U</h1>
+            </div>
+            <div className="about-cards">
+            <div className="card-frame">
             <div className="section">
             <h2>The Dev</h2>
-            <p>Synth U is developed and maintained by Matt.
-                As an lifelong musician and a current Software Engineering student, he wanted to use his capstone as an opportunity to help aspiring musicians.
+            <p>Synth U is developed and maintained by me, Matt.
+                I grew up playing classical flute, then eventually got into jazz in college. 
+                During the pandemic, I looked for ways to continue learning about music. That's when I found synthesis. 
+                I had to cobble together youtube videos, old articles, and many other sources to try to teach myself these topics. 
+                Ever since then, I have been completely enamored with synthesis and sound design as a whole. I love to see how twisted and mangled one can make a simple waveform. 
+                Recently, I started a Master of Arts in Software Engineering. SynthU is my capstone project; it was a no-brainer to combine my newfound technical knowledge with my lifelong passion of music. 
+                My goal is that SynthU can be for others what I needed as a beginner: an interactive tool to cut through the noise and help students build a strong "sound"-ation in synthesis.
             </p>
             </div>
+            </div>
+            <div className="card-frame">
             <div className="section">
             <h2>Synth U Mission Statement</h2>
             <p>
@@ -24,6 +35,8 @@ export function About() {
                 It's all in the wiring of the pieces.)
             </p>
             </div>
+            </div>
+            <div className="card-frame">
             <div className="section">
             <h2>Future Plans</h2>
             <p>While this is currently a capstone project with a limited time frame and thus a limited scope, I would like to continue working on Synth U.  Here are the plans for the future:</p>
@@ -33,12 +46,16 @@ export function About() {
                 <li>More that I can't think of right now.</li>
             </ul>
             </div>
+            </div>
+            <div className="card-frame">
             <div className="section">
             <h2>Contact Me:</h2>
             <p>If you have any questions, comments, concerns, feature wants, etc, feel free to reach out at ________.
                 I will respond as best I can.
                 Thank you for attending Synth U!
             </p>
+            </div>
+            </div>
             </div>
         </div>
     </div>

@@ -163,22 +163,52 @@ nav a:hover {
   .learn-home {
     grid-template-columns: 1fr;
   }
-  .about{
-    grid-template-columns: 1fr;
+  .about-cards{
+    columns: 1
   }
-}
-
-.about h1 {
-  margin: 0;
-  grid-column: 1 / -1;
 }
 
 .section h2:first-child {
   margin-top: 0;
 }
 
-.about {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.about{
+  display: flex;
+  flex-direction: column;
   gap: 1.5rem;
+
+}
+
+.about-cards{
+  columns: 2;
+  column-gap: 1.5rem;
+}
+
+.about-cards .card-frame {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+}
+
+.about .section > * {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  text-align: center;
+}
+
+.about h1{
+  padding: 0.5rem 2rem;
+  margin: 0;
+}
+
+.card-frame{
+  background: var(--orange);
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  padding: 1rem;
+}
+
+.about > .card-frame{
+  align-self: center  ;
 }
