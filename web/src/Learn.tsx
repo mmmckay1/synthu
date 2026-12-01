@@ -66,6 +66,8 @@ export function Learn() {
   else if (!lessonId) {
     const chapter = chapters.find(c => c.chapterId === Number(chapterId))
     const chapterLessons = lessons.filter(l => l.chapterId === Number(chapterId))
+    const quizUnlocked = chapterLessons.every(l => completed.includes(l.lessonId))
+
     lessonView = chapter ?
       (<>
         <Link className="back-link" to="/courses">Back to Learning Home</Link>
@@ -80,6 +82,7 @@ export function Learn() {
               </li>
             ))}
           </ol>
+          <p>{quizUnlocked ? <Link to={`/courses/${chapter.chapterId}/quiz`}>Chapter Quiz</Link> : <span className='locked'>Chapter Quiz</span>}</p>
         </div>
       </>
       )

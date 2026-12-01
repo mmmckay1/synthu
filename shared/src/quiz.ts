@@ -7,3 +7,13 @@ export type QuizQuestion = {
     startPatch?: Partial<Patch> | null
 }
 
+export type QuizQuestionRecord = QuizQuestion & {
+    questionId: number
+    chapterId: number
+}
+
+export type QuizAnswerRecord = {
+    questionId: number
+    score: number
+    passed: boolean
+}

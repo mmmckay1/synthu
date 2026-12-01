@@ -92,7 +92,7 @@ export function Lesson({ lesson, nextLessonId, onComplete, alreadyCompleted, cha
     return (<>
         <Link className="back-link" to={`/courses/${lesson.chapterId}`}>Back to Chapter</Link>
         <h1>{chapterTitle}: Lesson {lesson.number}</h1>
-        <p>{lesson.introText}</p>
+            <p>{lesson.introText}</p>
         {error && <p>{error}</p>}
         <div className="row">
             <button onClick={() => playPatch(lesson.targetPatch)}>Play Target</button>
