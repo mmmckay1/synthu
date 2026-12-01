@@ -1,9 +1,9 @@
     import { describe, it, expect } from "vitest";
     import { type Lesson, lessonStartPatch } from "./lesson.js"
     import { DEFAULT_PATCH, PatchSchema } from "./patch.js";
-    import { scorePatch } from "./scoring.js"
-    import { CHAPTER_1_LESSONS } from "./content/chapter1.js"
-    import { CHAPTER_2_LESSONS } from "./content/chapter2.js"
+    import { scorePatch, quizPassed } from "./scoring.js"
+    import { CHAPTER_1_LESSONS, CHAPTER_1_QUIZ } from "./content/chapter1.js"
+    import { CHAPTER_2_LESSONS, CHAPTER_2_QUIZ } from "./content/chapter2.js"
 
     const TEST_LESSON: Lesson = {
         title:"test",
@@ -67,3 +67,20 @@
             PatchSchema.parse(lesson.targetPatch)
         })
     })
+
+describe.each([ {name: "Chapter 1", quiz: CHAPTER_1_QUIZ }, { name: "Chapter 2", quiz: CHAPTER_2_QUIZ}])("$name quiz", ({ quiz }) => {
+    it("checks numbering", ()=>{
+        const num = quiz.map(q =>  q.number)
+        expect(num).toEqual(quiz.map((_, i) => i+1))
+    })
+
+    it.each(quiz)("question $number target is a valid patch", q =>{
+        expect(() => PatchSchema.parse(q.targetPatch)).not.toThrow()
+    })
+
+    it.each(quiz)("question $number does not start passing", q=>{
+            const start = lessonStartPatch(q)
+            const result = scorePatch(q.targetPatch, start, q.unlockedParameters)
+            expect(quizPassed(result)).toBe(false)
+    })
+})

@@ -36,3 +36,22 @@ export const attempts = pgTable("attempts", {
     gaveUp: boolean("gave_up").notNull().default(false),
     submittedAt: timestamp("submitted_at", { withTimezone: true}).notNull().defaultNow(),
 }, (t) => [index("attempts_user_lesson_idx").on(t.userId, t.lessonId)])
+
+export const quizQuestions = pgTable("quiz_questions", {
+    questionId: integer("question_id").primaryKey().generatedAlwaysAsIdentity(),
+    chapterId: integer("chapter_id").notNull().references(() => chapters.chapterId),
+    targetPatch: jsonb("target_patch").$type<Patch>().notNull(),
+    unlockedParameters: jsonb("unlocked_parameters").$type<(keyof Patch)[]>().notNull(),
+    number: integer("number").notNull(),
+    startPatch: jsonb("start_patch").$type<Partial<Patch>>()
+}, (t) => [unique().on(t.chapterId, t.number)])
+
+export const quizAnswers = pgTable("quiz_answers", {
+    answerId: integer("answer_id").primaryKey().generatedAlwaysAsIdentity(),
+    userId: uuid("user_id").notNull().references(() => users.userId, { onDelete: "cascade"}),
+    questionId: integer("question_id").notNull().references(() => quizQuestions.questionId),
+    submittedPatch: jsonb("submitted_patch").$type<Patch>().notNull(),
+    score: real("score").notNull(),
+    passed: boolean("passed").notNull(),
+    submittedAt: timestamp("submitted_at", { withTimezone: true}).notNull().defaultNow(),
+}, (t) => [unique().on(t.userId, t.questionId)])
