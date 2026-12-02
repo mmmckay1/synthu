@@ -4,7 +4,7 @@ import { DEFAULT_PATCH, type Patch } from "./patch.js";
 
 describe("controlError", () => {
     it("log2: one tolerance off is e = 1", () => {
-        const e = controlError(TOLERANCES.filterCutoff, 1000, 1000 * 2 ** (1 / 6))
+        const e = controlError(TOLERANCES.filterCutoff, 1000, 1000 * 2 ** (1 / 2))
         expect(e).toBeCloseTo(1)
     })
 
@@ -73,7 +73,7 @@ describe("scorePatch", () => {
     })
 
     it("weights", () => {
-        const attempt: Patch = { ...DEFAULT_PATCH, filterCutoff: 20000 * 2 ** (-2 / 6) }
+        const attempt: Patch = { ...DEFAULT_PATCH, filterCutoff: 20000 * 2 ** (-1) }
         const r = scorePatch(DEFAULT_PATCH, attempt, ["filterCutoff", "filterResonance"], { filterCutoff: 2 })
         expect(r.passed).toBe(false)
         expect(r.overall).toBeCloseTo(66.67, 1)

@@ -1,6 +1,6 @@
 import type { Lesson } from "../lesson.js";
 import { DEFAULT_PATCH } from "../patch.js";
-import { QuizQuestion } from "../quiz.js";
+import { type QuizQuestion } from "../quiz.js";
 
 export const CHAPTER_2 = {
     number: 2,
