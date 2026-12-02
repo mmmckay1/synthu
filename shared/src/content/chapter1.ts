@@ -1,5 +1,6 @@
 import type { Lesson } from "../lesson.js";
 import { DEFAULT_PATCH } from "../patch.js";
+import { type QuizQuestion } from "../quiz.js";
 
 export const CHAPTER_1 = {
     number: 1,
@@ -40,4 +41,31 @@ export const CHAPTER_1_LESSONS: (Lesson & { number: number })[] = [{
     unlockedParameters: ["osc1Waveform"],
     explanation: "The triangle wave also has odd-frequency harmonics similar to the square wave, yet the transition between the peaks is smoother.  This results in a sound that has more buzz than a sine wave, but smoother than a square wave."
 },
+]
+
+export const CHAPTER_1_QUIZ: QuizQuestion[] = [
+    {
+        number: 1,
+        targetPatch: {...DEFAULT_PATCH, osc1Waveform: "square"},
+        unlockedParameters: ["osc1Waveform"]
+    }
+    ,
+        {
+        number: 2,
+        targetPatch: {...DEFAULT_PATCH, osc1Waveform: "sawtooth"},
+        unlockedParameters: ["osc1Waveform"]
+    }
+    ,
+        {
+        number: 3,
+        targetPatch: {...DEFAULT_PATCH, osc1Waveform: "triangle"},
+        unlockedParameters: ["osc1Waveform"]
+    }
+    ,
+        {
+        number: 4,
+        targetPatch: {...DEFAULT_PATCH, osc1Waveform: "sine"},
+        unlockedParameters: ["osc1Waveform"],
+        startPatch: {osc1Waveform: "square"}
+    }
 ]

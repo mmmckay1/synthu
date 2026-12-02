@@ -4,6 +4,7 @@ import { Header } from './Header.tsx'
 import { About } from './About.tsx'
 import { Learn } from './Learn.tsx'
 import { Profile } from './Profile.tsx'
+import { Quiz } from './Quiz.tsx'
 
 function App() {
 
@@ -17,6 +18,7 @@ function App() {
         <Route path="/courses/:chapterId" element={<Learn />} />
         <Route path="/courses/:chapterId/:lessonId" element={<Learn />}/>
         <Route path="/profile" element={<Profile />}/>
+        <Route path="/courses/:chapterId/quiz" element={<Quiz />} />
       </Routes>
     </>
   )

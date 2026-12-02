@@ -1,5 +1,6 @@
 import type { Lesson } from "../lesson.js";
 import { DEFAULT_PATCH } from "../patch.js";
+import { QuizQuestion } from "../quiz.js";
 
 export const CHAPTER_2 = {
     number: 2,
@@ -41,5 +42,29 @@ export const CHAPTER_2_LESSONS: (Lesson & { number: number })[] = [
         targetPatch: { ...DEFAULT_PATCH, osc1Waveform: "sawtooth", filterResonance: 0.8, filterCutoff: 3500, filterType: "lowpass" },
         unlockedParameters: ["filterResonance"],
         explanation: "With the lowpass filter and a cutoff set to 3500 Hz, adding a healthy bit of resonance (80%) brings out a very vibrant, almost nasal tone."
+    }
+]
+
+export const CHAPTER_2_QUIZ: QuizQuestion[] = [
+    //TODO: come back and fix these, right now just placeholder
+    {
+        number:1,
+        targetPatch: {...DEFAULT_PATCH, osc1Waveform: "sawtooth", filterCutoff: 600, filterType: "lowpass"},
+        unlockedParameters: ["filterCutoff"]
+    },
+    {
+        number:2,
+        targetPatch: {...DEFAULT_PATCH, osc1Waveform: "sawtooth", filterCutoff: 2000, filterType: "highpass"},
+        unlockedParameters: ["filterCutoff"]
+    },
+    {
+        number:3,
+        targetPatch: {...DEFAULT_PATCH, osc1Waveform: "sawtooth", filterCutoff: 1500, filterType: "bandpass"},
+        unlockedParameters: ["filterCutoff"]
+    },
+    {
+        number:4,
+        targetPatch: {...DEFAULT_PATCH, osc1Waveform: "sawtooth", filterCutoff: 600, filterType: "highpass", filterResonance: 0.8},
+        unlockedParameters: ["filterResonance"]
     }
 ]

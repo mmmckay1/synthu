@@ -13,7 +13,7 @@ function resetToStart<K extends keyof Patch>(patch: Patch, key: K, startPatch?: 
     patch[key] = startPatch?.[key] ?? DEFAULT_PATCH[key]
 }
 
-export function lessonStartPatch(lesson: Lesson): Patch {
+export function lessonStartPatch(lesson: Pick<Lesson, "targetPatch" | "unlockedParameters" | "startPatch">): Patch {
     const start = {...lesson.targetPatch}
     for(const key of lesson.unlockedParameters){
         resetToStart(start, key, lesson.startPatch)    

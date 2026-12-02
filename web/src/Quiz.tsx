@@ -1,0 +1,129 @@
+import { useParams } from "react-router";
+import { useSession } from "./useSession";
+import { useState, useEffect } from "react";
+import { type QuizQuestionRecord, type QuizAnswerRecord, type LessonRecord, lessonStartPatch, quizGrade } from "@synthu/shared";
+import { apiFetch } from "./api";
+import { Link } from "react-router";
+import { type Patch } from "@synthu/shared";
+import { SynthPanel } from "./SynthPanel";
+import { type ScoreResult } from "@synthu/shared";
+import { playPatch } from "./audio/preview";
+
+export function Quiz() {
+    const { chapterId } = useParams()
+    const session = useSession()
+
+    const [lessons, setLessons] = useState<LessonRecord[] | null>(null)
+    const [completed, setCompleted] = useState<number[] | null>(null)
+    const [questions, setQuestions] = useState<QuizQuestionRecord[] | null>(null)
+    const [answers, setAnswers] = useState<QuizAnswerRecord[] | null>(null)
+    const [lastResult, setLastResult] = useState<QuizAnswerRecord | null>(null)
+
+    useEffect(() => {
+        if (session) {
+            Promise.all([
+                apiFetch("/lessons").then(r => r.json()),
+                apiFetch("/completed").then(r => r.json()),
+                apiFetch("/quiz-questions").then(r => r.json()),
+                apiFetch("/quiz-answers").then(r => r.json())
+            ]).then(([l, done, q, a]) => {
+                setLessons(l)
+                setCompleted(done)
+                setQuestions(q)
+                setAnswers(a)
+            })
+
+        }
+    }, [session])
+
+    let quizView
+
+    if (session === undefined) {
+        quizView = <p>Loading...</p>
+    }
+
+    else if (!session) {
+        quizView = <p><Link to="/profile">Log in</Link> to take quizzes</p>
+    }
+
+    else if (!lessons || !completed || !questions || !answers) {
+        quizView = <p>Loading quiz....</p>
+    }
+
+    else {
+        const chapterLessons = lessons.filter(l => l.chapterId === Number(chapterId))
+        const chapterQuestions = questions.filter(q => q.chapterId === Number(chapterId))
+        const unlocked = chapterLessons.every(l => completed.includes(l.lessonId))
+
+        if (!unlocked) {
+            quizView = <p>Finish all lessons in chapter!</p>
+        }
+        else {
+            const current = chapterQuestions.find(q => !answers.some(a => a.questionId === q.questionId))
+            const resultLine = lastResult && <p>
+                {lastResult.passed ? "Passed" : "Not quite"}: {Math.round(lastResult.score)}
+            </p>
+            if (!current) {
+                const grade = quizGrade(chapterQuestions.map(q => q.questionId), answers)
+                quizView = <>
+                {resultLine}
+                <h2>Quiz complete</h2>
+                <p>You passed {grade.passed} of {grade.total}. Average score: {Math.round(grade.average)}</p>
+                <Link to={`/courses/${chapterId}`}>Back to Chapter</Link>
+                </>
+            }
+            else {
+                quizView = <>
+                {resultLine}
+                    <h2>Question {current.number} of {chapterQuestions.length}  </h2>
+                    <QuizPlayer question={current} key={current.questionId} onAnswered={a => {setAnswers(prev => prev ? [...prev, a] : prev); setLastResult(a)}}/>
+                </>
+            }
+        }
+    }
+
+    return <div className="page">{quizView}</div>
+}
+
+function QuizPlayer({ question, onAnswered }: { question: QuizQuestionRecord, onAnswered: (answer: QuizAnswerRecord) => void }) {
+    const [patch, setPatch] = useState(() => lessonStartPatch(question))
+    const [saving, setSaving] = useState(false)
+    const [error, setError] = useState<string | null>(null)
+
+    const setParameter = <K extends keyof Patch>(key: K, value: Patch[K]) => {
+        const next = { ...patch, [key]: value }
+        setPatch(next)
+    }
+
+    async function handleSubmit() {
+        setError(null)
+        setSaving(true)
+        try {
+            const res = await apiFetch("/quiz-answers", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ questionId: question.questionId, patch })
+            })
+            if (!res.ok) {
+                setError(res.status === 409 ? "Already answered" : "Couldn't save, try again")
+                return
+            }
+            const score: ScoreResult = await res.json()
+            onAnswered({ questionId: question.questionId, score: score.overall, passed: score.passed })
+
+        }
+        catch { setError("Couldn't reach the server, check your connection and try again.") }
+        finally { setSaving(false) }
+    }
+
+    return <>
+        <button onClick={(() => playPatch(question.targetPatch))}>Play target patch</button>
+        <button onClick={(() => playPatch(patch))}>Play my patch</button>
+        <button onClick={handleSubmit} disabled={saving}>
+            {saving ? "Saving..." : "Submit"}</button>
+        {error && <p>{error}</p>}
+        <div className="panel">
+            <SynthPanel patch={patch} onChange={setParameter} unlocked={question.unlockedParameters} />
+        </div>
+    </>
+}
