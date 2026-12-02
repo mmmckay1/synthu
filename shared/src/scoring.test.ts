@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { controlError, gradeError, TOLERANCES, scorePatch, quizPassed, QUIZ_PASS_SCORE, type ScoreResult, type ControlResult, type Band } from "./scoring.js"
 import { DEFAULT_PATCH, type Patch } from "./patch.js";
+import { CHAPTER_1_QUIZ } from "./content/chapter1.js";
+import { CHAPTER_2_QUIZ } from "./content/chapter2.js";
 
 describe("controlError", () => {
     it("log2: one tolerance off is e = 1", () => {
@@ -107,5 +109,21 @@ describe("quizPassed", () => {
     it("discrete match plus close knob passes", () => {
         const result: ScoreResult = { overall: 90, passed: false, controls: [ctrl("filterType", "match"), ctrl("filterCutoff", "close")] }
         expect(quizPassed(result)).toBe(true)
+    })
+})
+
+type EdgeRow = { key: keyof Patch; target: number; inside: number; outside: number}
+describe("match edges", () =>{
+    it.each<EdgeRow>([
+        { key: "filterCutoff", target: 1000, inside: 1000*2**0.49, outside: 1000*2**0.51},
+        { key: "filterCutoff", target: 1000, inside: 1000*2**-0.49, outside: 1000*2**-0.51},
+         { key: "filterResonance", target: 0.5, inside: 0.5 + 0.09, outside: 0.5+0.11},
+         { key: "osc1Mix", target: 0.5, inside: 0.5+0.04, outside: 0.5+0.06},
+         { key: "osc2Detune", target: 0, inside: 0+4.9, outside: 0+5.1},
+         { key: "ampAttack", target: 1000, inside: 1000+190, outside: 1000+210},
+         { key: "ampAttack", target: 50, inside: 50+19, outside: 50+21},
+    ])("$key: $target -> $inside matches, $outside is close", ({ key, target, inside, outside}) =>{
+        expect(gradeError(controlError(TOLERANCES[key], target, inside)).band).toBe("match")
+        expect(gradeError(controlError(TOLERANCES[key], target, outside)).band).toBe("close")
     })
 })
