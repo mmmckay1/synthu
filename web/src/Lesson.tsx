@@ -1,30 +1,14 @@
 import { lessonStartPatch, type LessonRecord, type Patch, type ScoreResult } from "@synthu/shared"
 import { useState } from "react"
 import { SynthPanel } from "./SynthPanel"
-import { noteOff, noteOn, type Voice } from "./audio/voice"
-import { getAudioContext, getSynthBus } from "./audio/context"
 import { apiFetch } from "./api"
 import { Link } from "react-router"
+import { playPatch } from "./audio/preview"
 
-const NOTE_MS = 1000
+
 const GIVE_UP_AFTER = 4
-let current: { voice: Voice, patch: Patch, timer: number } | null = null
 
-const playPatch = async (p: Patch) => {
-    const ctx = getAudioContext()
-    await ctx.resume()
-    if (current) {
-        clearTimeout(current.timer)
-        noteOff(ctx, current.voice, current.patch)
-    }
-    const voice = noteOn(ctx, p, 220, getSynthBus())
-    const timer = setTimeout(() => {
-        noteOff(ctx, voice, p)
-        current = null
-    }, NOTE_MS)
-    current = { voice, patch: p, timer }
 
-}
 
 export function Lesson({ lesson, nextLessonId, onComplete, alreadyCompleted, chapterTitle}: { lesson: LessonRecord, nextLessonId: number | null, onComplete: () => void, alreadyCompleted: boolean, chapterTitle: string}) {
     const [patch, setPatch] = useState<Patch>(() => alreadyCompleted ? lesson.targetPatch : lessonStartPatch(lesson))

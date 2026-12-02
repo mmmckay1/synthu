@@ -17,3 +17,15 @@ export type QuizAnswerRecord = {
     score: number
     passed: boolean
 }
+
+export function quizGrade(questionIds: number[], answers: QuizAnswerRecord[]){
+    const mine = answers.filter(a =>  
+        questionIds.includes(a.questionId)
+    )
+    const passed = mine.filter(a=>(a.passed)).length
+    const average = mine.length ? mine.reduce((sum, a) => sum + a.score, 0) / mine.length : 0
+    return{
+        passed, total: questionIds.length, average
+    }
+
+}
