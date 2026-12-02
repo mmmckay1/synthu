@@ -10,8 +10,8 @@ export function About() {
             <h2>The Dev</h2>
             <p>Synth U is developed and maintained by me, Matt.
                 I grew up playing classical flute, then eventually got into jazz in college. 
-                During the pandemic, I looked for ways to continue learning about music. That's when I found synthesis. 
-                I had to cobble together youtube videos, old articles, and many other sources to try to teach myself these topics. 
+                During the pandemic, I looked for ways to continue learning about music. That is when I found synthesis. 
+                I had to cobble together Youtube videos, old articles, and many other sources to try to teach myself these topics. 
                 Ever since then, I have been completely enamored with synthesis and sound design as a whole. I love to see how twisted and mangled one can make a simple waveform. 
                 Recently, I started a Master of Arts in Software Engineering. SynthU is my capstone project; it was a no-brainer to combine my newfound technical knowledge with my lifelong passion of music. 
                 My goal is that SynthU can be for others what I needed as a beginner: an interactive tool to cut through the noise and help students build a strong "sound"-ation in synthesis.
@@ -30,9 +30,9 @@ export function About() {
                 <li>To provide a free online synthesizer that anyone can play around with: SynthDude.
                     While SynthDude is by no means the most advanced synthesizer, hopefully it will provide entertainment for at least one user. </li>
             </ol>
-            <p>P.S Selfishly, I just wanted to design a synthesizer to learn how to do it.
+            <p>P.S. Selfishly, I just wanted to design a synthesizer to learn how to do it.
                 (Turns out, coding a synth is a lot like designing a modular setup.
-                It's all in the wiring of the pieces.)
+                It is all in the wiring of the pieces.)
             </p>
             </div>
             </div>
@@ -43,7 +43,7 @@ export function About() {
             <ul>
                 <li>Add More Chapters, Lessons, and Quizzes to encompass all synthesizer aspects</li>
                 <li>Customize the Dashboard to make it look more personal</li>
-                <li>More that I can't think of right now.</li>
+                <li>More that I cannot think of right now.</li>
             </ul>
             </div>
             </div>
