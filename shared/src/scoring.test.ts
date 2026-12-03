@@ -146,17 +146,45 @@ const REACH_ROWS = [...CHAPTER_1_LESSONS, ...CHAPTER_1_QUIZ, ...CHAPTER_2_LESSON
         .map((key) => ({ key, target: item.targetPatch[key] as number })))
 
 describe("reachability", () => {
-    it("has knob targets to check", () =>{
+    it("has knob targets to check", () => {
         expect(REACH_ROWS.length).toBeGreaterThan(0)
     })
     it.each(REACH_ROWS)("$key target $target is reachable", ({ key, target }) => {
         const knob = KNOBS[key]
         expect(knob, `no knob mapping for ${key}`).toBeDefined()
         const p = knob!.toPos(target)
-        for (const near of [p - PIXEL / 2, p + PIXEL /2]){
+        for (const near of [p - PIXEL / 2, p + PIXEL / 2]) {
             const clamp = Math.min(1, Math.max(0, near))
             const value = knob!.fromPos(clamp)
             expect(gradeError(controlError(TOLERANCES[key], target, value)).band).toBe("match")
         }
+    })
+})
+
+describe("realistic patch", () => {
+    const target: Patch = { ...DEFAULT_PATCH, osc1Waveform: "sawtooth", filterType: "lowpass", filterCutoff: 811, filterResonance: 0.3 }
+    const graded: (keyof Patch)[] = ["osc1Waveform", "filterType", "filterCutoff", "filterResonance"]
+    it("near miss knobs still pass both rules", () => {
+        const attempt: Patch = { ...target, filterCutoff: 700, filterResonance: 0.35 }
+        const r = scorePatch(target, attempt, graded)
+        expect(r.passed).toBe(true)
+        expect(r.overall).toBe(100)
+        expect(quizPassed(r)).toBe(true)
+    })
+
+    it("one octave off: fails lesson but passes quiz", ()=>{
+        const attempt: Patch = {...target, filterCutoff: 811/2 }
+        const r = scorePatch(target, attempt, graded)
+        expect(r.passed).toBe(false)
+        expect(r.overall).toBeCloseTo(87.5)
+        expect(quizPassed(r)).toBe(true)
+    })
+
+    it("wrong filter type fails both", ()=>{
+        const attempt: Patch = {...target, filterType: "highpass"}
+        const r = scorePatch(target, attempt, graded)
+        expect(r.passed).toBe(false)
+        expect(r.overall).toBe(75)
+        expect(quizPassed(r)).toBe(false)
     })
 })
