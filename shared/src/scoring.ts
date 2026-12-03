@@ -36,8 +36,8 @@ export const TOLERANCES: Record<keyof Patch, ToleranceRule> = {
     ampSustain: { kind: "linear", tolerance: 0.05 },
     ampRelease: { kind: "time", minMs: 20, ratio: 0.2 },
     filterType: { kind: "exact" },
-    filterCutoff: { kind: "log2", tolerance: 1 / 6 },
-    filterResonance: { kind: "linear", tolerance: 0.05 }
+    filterCutoff: { kind: "log2", tolerance: 1 / 2 },
+    filterResonance: { kind: "linear", tolerance: 0.1 }
 }
 
 export function controlError(rule: ToleranceRule, target: Patch[keyof Patch], attempt: Patch[keyof Patch]): number {

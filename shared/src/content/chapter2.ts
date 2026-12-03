@@ -1,6 +1,6 @@
 import type { Lesson } from "../lesson.js";
 import { DEFAULT_PATCH } from "../patch.js";
-import { QuizQuestion } from "../quiz.js";
+import { type QuizQuestion } from "../quiz.js";
 
 export const CHAPTER_2 = {
     number: 2,
@@ -46,21 +46,23 @@ export const CHAPTER_2_LESSONS: (Lesson & { number: number })[] = [
 ]
 
 export const CHAPTER_2_QUIZ: QuizQuestion[] = [
-    //TODO: come back and fix these, right now just placeholder
     {
         number:1,
-        targetPatch: {...DEFAULT_PATCH, osc1Waveform: "sawtooth", filterCutoff: 600, filterType: "lowpass"},
-        unlockedParameters: ["filterCutoff"]
+        targetPatch: {...DEFAULT_PATCH, osc1Waveform: "sawtooth", filterCutoff: 500, filterType: "lowpass"},
+        unlockedParameters: ["filterCutoff"],
+        startPatch: { filterCutoff: 2000}
     },
     {
         number:2,
         targetPatch: {...DEFAULT_PATCH, osc1Waveform: "sawtooth", filterCutoff: 2000, filterType: "highpass"},
-        unlockedParameters: ["filterCutoff"]
+        unlockedParameters: ["filterCutoff"],
+        startPatch: { filterCutoff: 100 }
     },
     {
         number:3,
         targetPatch: {...DEFAULT_PATCH, osc1Waveform: "sawtooth", filterCutoff: 1500, filterType: "bandpass"},
-        unlockedParameters: ["filterCutoff"]
+        unlockedParameters: ["filterCutoff"],
+        startPatch: { filterCutoff: 10000 }
     },
     {
         number:4,
