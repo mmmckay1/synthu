@@ -91,10 +91,9 @@ export function Lesson({ lesson, nextLessonId, onComplete, alreadyCompleted, cha
         </div>
         {result && (
             <div>
-                <h2>{gaveUp ? "Here's the correct patch:" : result.passed ? "Matched!" : "Not yet"}</h2>
+                <h2>{gaveUp ? "Here's the correct patch:" : result.passed ? "Matched!" : result.controls.some(c => c.band === "far") ? "Not quite" : "Close!"}</h2>
                 {!done && <p>Attempts: {attempts}</p>}
-                <ul>{gaveUp ? lesson.unlockedParameters.map(k => <li key={k}>{k}: {lesson.targetPatch[k]} </li>) :
-                    result.controls.map(c => <li key={c.key}>{c.key}:{c.band}</li>)}</ul>
+                {gaveUp && <ul>{lesson.unlockedParameters.map(k => <li key={k}>{k}:  {lesson.targetPatch[k]} </li>)}</ul>}
             </div>
         )
         }

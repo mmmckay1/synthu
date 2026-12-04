@@ -66,9 +66,8 @@ export function Quiz() {
             if (!current) {
                 const grade = quizGrade(chapterQuestions.map(q => q.questionId), answers)
                 quizView = <>
-                {resultLine}
                 <h2>Quiz complete</h2>
-                <p>You passed {grade.passed} of {grade.total}. Average score: {Math.round(grade.average)}</p>
+                <p>You got {grade.passed} out of {grade.total}. Score: {Math.round(grade.average)}</p>
                 <Link to={`/courses/${chapterId}`}>Back to Chapter</Link>
                 </>
             }
