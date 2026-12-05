@@ -69,26 +69,33 @@ export function Quiz() {
             if (!current) {
                 const grade = quizGrade(chapterQuestions.map(q => q.questionId), answers)
                 quizView = <>
-                    <h2>Quiz complete</h2>
-                    <p>You got {grade.passed} out of {grade.total}. Score: {Math.round(grade.average)}</p>
+                <div className="card-frame">
+                    <h1 className="section">Quiz complete</h1>
+                    </div>
+                    <div className="section">
+                    <p>You got {grade.passed} out of {grade.total}. Score: {Math.round(grade.average)}%</p>
                     <Link className="back-link" to={`/courses/${chapterId}`}>Back to Chapter</Link>
+                    </div>
                 </>
             }
             else {
                 quizView = <>
                     <Link className="back-link" to={`/courses/${chapterId}`}>Back to Chapter</Link>
-                    <h2>Question {current.number} of {chapterQuestions.length}  </h2>
+                    <div className="card-frame">
+                    <h1 className="section">Question {current.number} of {chapterQuestions.length}</h1>
+                    </div>
                     <QuizPlayer question={current} key={current.questionId} onAnswered={a => setPending(a)} answered={pending !== null} />
-                    {pending && (<>
+                    {pending && (<div className="section">
                         <p>{pending.passed ? "Correct!" : "Not quite."} Score: {Math.round(pending.score)}</p>
                         <button onClick={() => { setAnswers(prev => prev ? [...prev, pending] : prev); setPending(null) }}>{remaining === 1 ? "See results" : "Next question"}</button>
-                    </>)}
+                    </div>)}
                 </>
             }
         }
     }
 
-    return <div className="page">{quizView}</div>
+    return <div className="page">
+        <div className="lesson-page">{quizView}</div></div>
 }
 
 function QuizPlayer({ question, onAnswered, answered }: { question: QuizQuestionRecord, onAnswered: (answer: QuizAnswerRecord) => void, answered: boolean }) {
@@ -131,8 +138,10 @@ function QuizPlayer({ question, onAnswered, answered }: { question: QuizQuestion
         </div>
 
         {error && <p className="error">{error}</p>}
+        <div className="synth-body">
         <div className="panel">
             <SynthPanel patch={patch} onChange={setParameter} unlocked={answered ? [] : question.unlockedParameters} />
+        </div>
         </div>
     </>
 }

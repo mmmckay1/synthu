@@ -46,7 +46,9 @@ export function Profile() {
       {session && (
         <div className="profile">
           {lessons && chapters && completed && questions && answers && attemptCounts && (<>
-            <div className="card-frame"><h2 className="section">Progress</h2></div>
+            <div className="card-frame">
+              <h2 className="section">Progress</h2>
+            </div>
             <ul className="progress-list">
               {chapters.map(c => {
                 const chapterLessons = lessons.filter(l => l.chapterId === c.chapterId)
@@ -57,21 +59,21 @@ export function Profile() {
                 const attemptsTotal = attemptCounts.filter(a => chapterLessons.some(l => l.lessonId === a.lessonId)).reduce((sum, a) => sum + a.count, 0)
                 return (<li className="card-frame" key={c.chapterId}>
                   <div className="section progress-item">
-                                      <h3>Chapter {c.number}: {c.title}</h3>
-                  <div className="stat-row">
-                    <div className="stat">
-                      <span className="stat-value">{done} / {chapterLessons.length}</span>
-                      <span className="stat-label">Lessons</span>
+                    <h3>Chapter {c.number}: {c.title}</h3>
+                    <div className="stat-row">
+                      <div className="stat">
+                        <span className="stat-value">{done} / {chapterLessons.length}</span>
+                        <span className="stat-label">Lessons</span>
+                      </div>
+                      <div className="stat">
+                        <span className="stat-value">{attemptsTotal}</span>
+                        <span className="stat-label">Attempts</span>
+                      </div>
+                      <div className="stat">
+                        <span className="stat-value">{taken ? `${grade.passed}/${grade.total} (${Math.round(grade.average)}%)` : "-"}</span>
+                        <span className="stat-label">{taken ? "Quiz" : "Quiz not taken"}</span>
+                      </div>
                     </div>
-                    <div className="stat">
-                      <span className="stat-value">{attemptsTotal}</span>
-                      <span className="stat-label">Attempts</span>
-                    </div>
-                    <div className="stat">
-                      <span className="stat-value">{taken ? `${grade.passed} / ${grade.total}` : "-"}</span>
-                      <span className="stat-label">{taken ? `Quiz, score ${Math.round(grade.average)}` : "Quiz not taken"}</span>
-                    </div>
-                  </div>
                   </div>
                 </li>
                 )
@@ -79,12 +81,12 @@ export function Profile() {
             </ul>
           </>)}
           <div className="card-frame">
-          <div className="section account">
-            <div>
-              <p>Logged in as <strong>{session.user.email}</strong></p>
+            <div className="section account">
+              <div>
+                <p>Logged in as <strong>{session.user.email}</strong></p>
+              </div>
+              <button onClick={() => void supabase.auth.signOut()}>Log out</button>
             </div>
-            <button onClick={() => void supabase.auth.signOut()}>Log out</button>
-          </div>
           </div>
           {error && <p className="error">{error}</p>}
 

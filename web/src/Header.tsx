@@ -6,7 +6,8 @@ export function Header (){
         <span className="site-title">SynthU</span>
         </Link>
         <nav>
-            <NavLink to="/" end>SynthDude</NavLink>
+            <NavLink to="/" end>Welcome</NavLink>
+            <NavLink to="/synth">SynthDude</NavLink>
             <NavLink to="/courses">Learn</NavLink>
             <NavLink to="/about">About</NavLink>
             <NavLink to="/profile">Profile</NavLink>

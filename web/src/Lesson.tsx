@@ -10,7 +10,7 @@ const GIVE_UP_AFTER = 4
 
 
 
-export function Lesson({ lesson, nextLessonId, onComplete, alreadyCompleted, chapterTitle}: { lesson: LessonRecord, nextLessonId: number | null, onComplete: () => void, alreadyCompleted: boolean, chapterTitle: string}) {
+export function Lesson({ lesson, nextLessonId, onComplete, alreadyCompleted, chapterTitle }: { lesson: LessonRecord, nextLessonId: number | null, onComplete: () => void, alreadyCompleted: boolean, chapterTitle: string }) {
     const [patch, setPatch] = useState<Patch>(() => alreadyCompleted ? lesson.targetPatch : lessonStartPatch(lesson))
     const [attempts, setAttempts] = useState(0)
     const [result, setResult] = useState<ScoreResult | null>(null)
@@ -73,33 +73,41 @@ export function Lesson({ lesson, nextLessonId, onComplete, alreadyCompleted, cha
         finally { setSaving(false) }
     }
 
-    return (<>
+    return (<div className="lesson-page">
         <Link className="back-link" to={`/courses/${lesson.chapterId}`}>Back to Chapter</Link>
-        <h1>{chapterTitle}: Lesson {lesson.number}</h1>
+        <div className="card-frame">
+            <h1 className="section">{chapterTitle}: Lesson {lesson.number}</h1>
+        </div>
+        <div className="section">
             <p>{lesson.introText}</p>
+        </div>
         {error && <p className="error">{error}</p>}
         <div className="lesson-actions">
             <button onClick={() => playPatch(lesson.targetPatch)}>Play Target</button>
             <button onClick={() => playPatch(patch)}>Play my patch</button>
-            { !alreadyCompleted && <button onClick={() => void handleSubmit()} disabled={done || saving} >Submit</button> }
+            {!alreadyCompleted && <button onClick={() => void handleSubmit()} disabled={done || saving} >Submit</button>}
             {attempts >= GIVE_UP_AFTER && !done && <button onClick={() => void handleGiveUp()} disabled={saving}>Give Up?  </button>}
         </div>
         <div className="synth-body">
-        <div className="panel">
-            <SynthPanel patch={patch} onChange={setParameter} unlocked={done ? [] : lesson.unlockedParameters} />
-        </div>
-        </div>
-        {result && (
-            <div>
-                <h2>{gaveUp ? "Here's the correct patch:" : result.passed ? "Matched!" : result.controls.some(c => c.band === "far") ? "Not quite" : "Close!"}</h2>
-                {!done && <p>Attempts: {attempts}</p>}
-                {gaveUp && <ul>{lesson.unlockedParameters.map(k => <li key={k}>{k}:  {lesson.targetPatch[k]} </li>)}</ul>}
+            <div className="panel">
+                <SynthPanel patch={patch} onChange={setParameter} unlocked={done ? [] : lesson.unlockedParameters} />
             </div>
-        )
-        }
-        {done && <p>{lesson.explanation}</p>}
-        {done && (nextLessonId !== null ? <Link className="back-link" to={`/courses/${lesson.chapterId}/${nextLessonId}`}>Next Lesson</Link> : <Link className="back-link" to={`/courses/${lesson.chapterId}/quiz`}>Take the Quiz</Link>)}
-    </>
+        </div>
+        {(result || done) && (
+            <div className="section">
+                {result && (
+                    <>
+                        <h2>{gaveUp ? "Here's the correct patch:" : result.passed ? "Matched!" : result.controls.some(c => c.band === "far") ? "Not quite" : "Close!"}</h2>
+                        {!done && <p>Attempts: {attempts}</p>}
+                        {gaveUp && <ul>{lesson.unlockedParameters.map(k => <li key={k}>{k}:  {lesson.targetPatch[k]} </li>)}</ul>}
+                    </>
+                )}
+                {done && <p><strong>Explanation:</strong> {lesson.explanation}</p>}
+                {done && (nextLessonId !== null ? <Link className="back-link" to={`/courses/${lesson.chapterId}/${nextLessonId}`}>Next Lesson</Link> : <Link className="back-link" to={`/courses/${lesson.chapterId}/quiz`}>Take the Quiz</Link>)}
+
+            </div>
+        )}
+    </div>
     )
 }
 

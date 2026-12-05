@@ -2,13 +2,13 @@ export function About() {
     return <><div className="page">
         <div className="about">
             <div className="card-frame">
-            <h1 className="section">About Synth U</h1>
+            <h1 className="section">About SynthU</h1>
             </div>
             <div className="about-cards">
             <div className="card-frame">
             <div className="section">
             <h2>The Dev</h2>
-            <p>Synth U is developed and maintained by me, Matt.
+            <p>SynthU is developed and maintained by me, Matt.
                 I grew up playing classical flute, then eventually got into jazz in college. 
                 During the pandemic, I looked for ways to continue learning about music. That is when I found synthesis. 
                 I had to cobble together Youtube videos, old articles, and many other sources to try to teach myself these topics. 
@@ -20,9 +20,9 @@ export function About() {
             </div>
             <div className="card-frame">
             <div className="section">
-            <h2>Synth U Mission Statement</h2>
+            <h2>SynthU Mission Statement</h2>
             <p>
-                Synth U's mission is twofold.</p>
+                SynthU's mission is twofold.</p>
             <ol>
                 <li>To be a free educational tool to help beginners learn the basics of synthesis.
                     With all the knobs, buttons, and screens, it can be quite daunting to try to foray into the field.
@@ -39,7 +39,7 @@ export function About() {
             <div className="card-frame">
             <div className="section">
             <h2>Future Plans</h2>
-            <p>While this is currently a capstone project with a limited time frame and thus a limited scope, I would like to continue working on Synth U.  Here are the plans for the future:</p>
+            <p>While this is currently a capstone project with a limited time frame and thus a limited scope, I would like to continue working on SynthU.  Here are the plans for the future:</p>
             <ul>
                 <li>Add More Chapters, Lessons, and Quizzes to encompass all synthesizer aspects</li>
                 <li>Customize the Dashboard to make it look more personal</li>
@@ -53,7 +53,7 @@ export function About() {
             <p>If you have any questions, comments, concerns, feature wants, etc, feel free to reach out at <a href=
            "mailto:mmckay@bellarmine.edu">mmckay@bellarmine.edu</a>.
                 I will respond as best I can.
-                Thank you for attending Synth U!
+                Thank you for attending SynthU!
             </p>
             </div>
             </div>
