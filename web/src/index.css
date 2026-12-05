@@ -151,6 +151,12 @@ nav a:hover {
   color: var(--ink);
   font-weight: 600;
   text-decoration: none;
+  display: inline-block;
+  padding: 0.3rem 0.6rem;
+  background-color: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  margin-bottom: 1rem;
 }
 
 .learn-home {

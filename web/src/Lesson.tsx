@@ -98,7 +98,7 @@ export function Lesson({ lesson, nextLessonId, onComplete, alreadyCompleted, cha
         )
         }
         {done && <p>{lesson.explanation}</p>}
-        {done && (nextLessonId !== null ? <Link to={`/courses/${lesson.chapterId}/${nextLessonId}`}>Next Lesson</Link> : <Link to={`/courses/${lesson.chapterId}/quiz`}>Take the Quiz</Link>)}
+        {done && (nextLessonId !== null ? <Link className="back-link" to={`/courses/${lesson.chapterId}/${nextLessonId}`}>Next Lesson</Link> : <Link className="back-link" to={`/courses/${lesson.chapterId}/quiz`}>Take the Quiz</Link>)}
     </>
     )
 }

@@ -50,7 +50,8 @@ export function About() {
             <div className="card-frame">
             <div className="section">
             <h2>Contact Me:</h2>
-            <p>If you have any questions, comments, concerns, feature wants, etc, feel free to reach out at ________.
+            <p>If you have any questions, comments, concerns, feature wants, etc, feel free to reach out at <a href=
+           "mailto:mmckay@bellarmine.edu">mmckay@bellarmine.edu</a>.
                 I will respond as best I can.
                 Thank you for attending Synth U!
             </p>
