@@ -1,8 +1,8 @@
-import express from 'express';
+import express, { type Request, type Response, type NextFunction } from 'express';
 import { env } from "./env.js"
 import { db } from "./db/index.js"
 import { attempts, lessons, chapters, quizQuestions, quizAnswers } from "./db/schema.js"
-import { asc, eq, and, or } from 'drizzle-orm';
+import { asc, eq, and, or, count } from 'drizzle-orm';
 import cors from "cors"
 import { requireAuth } from './auth.js';
 import { ensureUser } from './user.js';
@@ -93,6 +93,16 @@ app.get("/completed", requireAuth, async (_req, res) =>{
         const userId = res.locals.userId
         const rows = await db.selectDistinct({ lessonId: attempts.lessonId }).from(attempts).where(and(eq(attempts.userId, userId), or(eq(attempts.passed, true),eq(attempts.gaveUp, true))))
         res.json(rows.map(r => r.lessonId))
+})
+
+app.get("/attempt-counts", requireAuth, async (_req, res) =>{
+    const rows = await db.select({ lessonId: attempts.lessonId, count: count() }).from(attempts).where(eq(attempts.userId, res.locals.userId)).groupBy(attempts.lessonId)
+    res.json(rows)
+})
+
+app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) =>{
+    console.error(err)
+    res.status(500).json({ error: "Something went wrong" })
 })
 
 app.listen(env.PORT, () =>{

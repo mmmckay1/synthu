@@ -12,3 +12,9 @@ export async function apiFetch(path: string, init: RequestInit = {}) {
     }
     return fetch(`${API_URL}${path}`, { ...init, headers})
 }
+
+export async function apiJson<T>(path: string): Promise<T>{
+    const r = await apiFetch(path)
+    if(!r.ok) throw new Error(`${path} failed: ${r.status}`)
+    return r.json()
+}
