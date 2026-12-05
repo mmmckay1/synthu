@@ -3,7 +3,7 @@ import { useSession } from "./useSession";
 import { supabase } from "./supabase";
 import { useState, useEffect } from "react";
 import { type LessonRecord, type ChapterRecord, type QuizAnswerRecord, type QuizQuestionRecord, quizGrade } from "@synthu/shared";
-import { apiFetch } from "./api";
+import { apiJson } from "./api";
 
 export function Profile() {
   const [lessons, setLessons] = useState<LessonRecord[] | null>(null)
@@ -11,25 +11,28 @@ export function Profile() {
   const [completed, setCompleted] = useState<number[] | null>(null)
   const [questions, setQuestions] = useState<QuizQuestionRecord[] | null>(null)
   const [answers, setAnswers] = useState<QuizAnswerRecord[] | null>(null)
+  const [attemptCounts, setAttemptCounts] = useState<{ lessonId: number, count: number }[] | null>(null)
+  const [error, setError] = useState<string | null>(null)
 
   const session = useSession()
 
   useEffect(() => {
     if (session) {
       Promise.all([
-        apiFetch("/lessons").then(r => r.json()),
-        apiFetch("/chapters").then(r => r.json()),
-        apiFetch("/completed").then(r => r.json()),
-        apiFetch("/quiz-questions").then(r => r.json()),
-        apiFetch("/quiz-answers").then(r => r.json())
-      ]).then(([l, c, done, q, a]) => {
+        apiJson<LessonRecord[]>("/lessons"),
+        apiJson<ChapterRecord[]>("/chapters"),
+        apiJson<number[]>("/completed"),
+        apiJson<QuizQuestionRecord[]>("/quiz-questions"),
+        apiJson<QuizAnswerRecord[]>("/quiz-answers"),
+        apiJson<{ lessonId: number, count: number }[]>("/attempt-counts")
+      ]).then(([l, c, done, q, a, counts]) => {
         setLessons(l)
         setChapters(c)
         setCompleted(done)
         setQuestions(q)
         setAnswers(a)
-      })
-
+        setAttemptCounts(counts)
+      }).catch(() => setError("Could not load your progress. Please reload the page."))
     }
   }, [session])
 
@@ -41,28 +44,50 @@ export function Profile() {
           <AuthForm />
         </div>)}
       {session && (
-        <div className="section">
-          <h1>Profile</h1>
-          <p>{session.user.email}</p>
-          {lessons && chapters && completed && questions && answers && (<>
-            <h2>Progress</h2>
-            <ul>
+        <div className="profile">
+          {lessons && chapters && completed && questions && answers && attemptCounts && (<>
+            <div className="card-frame"><h2 className="section">Progress</h2></div>
+            <ul className="progress-list">
               {chapters.map(c => {
                 const chapterLessons = lessons.filter(l => l.chapterId === c.chapterId)
                 const done = chapterLessons.filter(l => completed.includes(l.lessonId)).length
                 const ids = questions.filter(q => q.chapterId === c.chapterId).map(q => q.questionId)
                 const grade = quizGrade(ids, answers)
                 const taken = answers.some(a => ids.includes(a.questionId))
-                return (
-                  <li key={c.chapterId}>{c.title}: {done} / {chapterLessons.length} lessons. { taken ? `Quiz ${grade.passed} / ${grade.total} passed, average: ${Math.round(grade.average)}` : "Quiz not taken"}</li>
+                const attemptsTotal = attemptCounts.filter(a => chapterLessons.some(l => l.lessonId === a.lessonId)).reduce((sum, a) => sum + a.count, 0)
+                return (<li className="card-frame" key={c.chapterId}>
+                  <div className="section progress-item">
+                                      <h3>Chapter {c.number}: {c.title}</h3>
+                  <div className="stat-row">
+                    <div className="stat">
+                      <span className="stat-value">{done} / {chapterLessons.length}</span>
+                      <span className="stat-label">Lessons</span>
+                    </div>
+                    <div className="stat">
+                      <span className="stat-value">{attemptsTotal}</span>
+                      <span className="stat-label">Attempts</span>
+                    </div>
+                    <div className="stat">
+                      <span className="stat-value">{taken ? `${grade.passed} / ${grade.total}` : "-"}</span>
+                      <span className="stat-label">{taken ? `Quiz, score ${Math.round(grade.average)}` : "Quiz not taken"}</span>
+                    </div>
+                  </div>
+                  </div>
+                </li>
                 )
               })}
             </ul>
           </>)}
-          <button onClick={() => void supabase.auth.signOut()}>Log out</button>
-        </div>)}
+          <div className="card-frame">
+          <div className="section account">
+            <div>
+              <p>Logged in as <strong>{session.user.email}</strong></p>
+            </div>
+            <button onClick={() => void supabase.auth.signOut()}>Log out</button>
+          </div>
+          </div>
+          {error && <p className="error">{error}</p>}
 
-    </div>
-  )
-
+        </div>
+      )}</div>)
 }

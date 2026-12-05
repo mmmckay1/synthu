@@ -1,26 +1,51 @@
+/**
+ * This file scores a user's attempt patch vs the target patch.
+ * 
+ * Each graded parameter uses TOLERANCES to get a controlError. gradeError turns the error into a band: match, close or far,
+ *  and a score from 0-1. Then scorePatch turns it into an overall grade and determines if the user passed or not.
+ * 
+ * Error is measured in tolerance units, which differs depending on the type of parameter: log2, linear, time, and exact.
+ * Unit of 1 means right at the edge of a match.
+ * 
+ * @module scoring
+ */
+
+
 import type { Patch } from "./patch.js"
 
+/**  Match is error <=1, close is <=3, and far is >3 */
 export type Band = "match" | "close" | "far"
 
+/** The result for one graded control */
 export type ControlResult = {
     key: keyof Patch
     target: Patch[keyof Patch]
     attempt: Patch[keyof Patch]
+    /** tolerance units: 0 is perfect, 1 is edge of match */
     error: number
+    /** 0 to 1 */
     score: number
     band: Band
 }
 
+/** The result of scoring an entire attempt */
 export type ScoreResult = {
     controls: ControlResult[]
+    /** Weighted average of control scores from 0 - 100 */
     overall: number
+    /** Lesson rule: true only if all graded controls are match */
     passed: boolean
 }
 
+/** Describes the four types of rules; each parameter fits into one of these categories. */
 export type ToleranceRule =
+    /** Log2 is measured in octaves, each octave sounds like an equal step in pitch */
     | { kind: "log2"; tolerance: number }
+    /** Linear is for those on a scale of 0-1 where there is a plain difference in values */
     | { kind: "linear"; tolerance: number }
+    /** Time is for parameters that measure time */
     | { kind: "time"; minMs: number, ratio: number }
+    /**Categorical parameters like waveform or integer parameter with small margin of error must be exact */
     | { kind: "exact" }
 
 export const TOLERANCES: Record<keyof Patch, ToleranceRule> = {
