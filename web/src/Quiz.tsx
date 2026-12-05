@@ -17,7 +17,7 @@ export function Quiz() {
     const [completed, setCompleted] = useState<number[] | null>(null)
     const [questions, setQuestions] = useState<QuizQuestionRecord[] | null>(null)
     const [answers, setAnswers] = useState<QuizAnswerRecord[] | null>(null)
-    const [lastResult, setLastResult] = useState<QuizAnswerRecord | null>(null)
+    const [pending, setPending] = useState<QuizAnswerRecord | null>(null)
     const [loadError, setLoadError] = useState<string | null>(null)
 
     useEffect(() => {
@@ -65,9 +65,7 @@ export function Quiz() {
         }
         else {
             const current = chapterQuestions.find(q => !answers.some(a => a.questionId === q.questionId))
-            const resultLine = lastResult && <p>
-                {lastResult.passed ? "Passed" : "Not quite"}: {Math.round(lastResult.score)}
-            </p>
+            const remaining = chapterQuestions.filter(q => !answers.some(a => a.questionId === q.questionId)).length
             if (!current) {
                 const grade = quizGrade(chapterQuestions.map(q => q.questionId), answers)
                 quizView = <>
@@ -78,9 +76,12 @@ export function Quiz() {
             }
             else {
                 quizView = <>
-                {resultLine}
                     <h2>Question {current.number} of {chapterQuestions.length}  </h2>
-                    <QuizPlayer question={current} key={current.questionId} onAnswered={a => {setAnswers(prev => prev ? [...prev, a] : prev); setLastResult(a)}}/>
+                    <QuizPlayer question={current} key={current.questionId} onAnswered={a => setPending(a)} answered={pending !== null}/>
+                    {pending && (<>
+                    <p>{pending.passed ? "Correct!" : "Not quite."} Score: {Math.round(pending.score)}</p>
+                    <button onClick={() => { setAnswers(prev => prev ? [...prev, pending] : prev); setPending(null)}}>{remaining === 1 ? "See results" : "Next question"}</button>
+                    </>)}
                 </>
             }
         }
@@ -89,7 +90,7 @@ export function Quiz() {
     return <div className="page">{quizView}</div>
 }
 
-function QuizPlayer({ question, onAnswered }: { question: QuizQuestionRecord, onAnswered: (answer: QuizAnswerRecord) => void }) {
+function QuizPlayer({ question, onAnswered, answered }: { question: QuizQuestionRecord, onAnswered: (answer: QuizAnswerRecord) => void, answered: boolean }) {
     const [patch, setPatch] = useState(() => lessonStartPatch(question))
     const [saving, setSaving] = useState(false)
     const [error, setError] = useState<string | null>(null)
@@ -123,11 +124,11 @@ function QuizPlayer({ question, onAnswered }: { question: QuizQuestionRecord, on
     return <>
         <button onClick={(() => playPatch(question.targetPatch))}>Play target patch</button>
         <button onClick={(() => playPatch(patch))}>Play my patch</button>
-        <button onClick={handleSubmit} disabled={saving}>
+        <button onClick={handleSubmit} disabled={saving || answered}>
             {saving ? "Saving..." : "Submit"}</button>
         {error && <p className="error">{error}</p>}
         <div className="panel">
-            <SynthPanel patch={patch} onChange={setParameter} unlocked={question.unlockedParameters} />
+            <SynthPanel patch={patch} onChange={setParameter} unlocked={answered ? [] : question.unlockedParameters} />
         </div>
     </>
 }
