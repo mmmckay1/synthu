@@ -72,7 +72,7 @@ export default function Freeplay(){
         <div className="section master">
             <h2>Volume</h2>
             <div className="row">
-                <button onPointerDown={handlePress} onPointerUp={handleRelease} onPointerLeave={handleRelease}>Hold to play clown</button>
+                <button onPointerDown={handlePress} onPointerUp={handleRelease} onPointerLeave={handleRelease}>Hold to play (a)</button>
                 <Knob label="Volume" position={volume} display={`${Math.round(volume*100)} %`} onChange={(p) => {setVolume(p); getMasterGain().gain.setTargetAtTime(p**3, getAudioContext().currentTime, 0.01)}}/>
             </div>
         </div> 
@@ -88,9 +88,6 @@ export default function Freeplay(){
     </div>
     </div>
     </div>
-
-{/* to lock, add unlocked={["thing_to_unlocked", etc]} */}
-
 </div>
 
 </>)}
