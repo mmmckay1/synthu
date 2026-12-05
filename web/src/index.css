@@ -288,20 +288,49 @@ h1, h2, h3 {
 }
 
 .account p{
-  margin-left: 0.25rem;
+  margin-top: 0.25rem;
 }
 
-.account button{
-   font: inherit;
-    font-weight: 700;
-    padding: 0.5rem 1.25rem;
-    background: var(--cherry);
-    color: var(--cream);
-    border: 3px solid var(--ink);
-    border-radius: 12px;
-    cursor: pointer;
+.section button, .section select, .lesson-actions > button, .page > button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.3rem 0.6rem;
+  background: var(--cream);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  align-self: center;
+  cursor: pointer;
 }
 
-.account button :hover{
-  background: var(--red)
+.section button:hover:not(:disabled), .lesson-actions > button:hover:not(:disabled), .page > button:hover:not(:disabled) {
+  background-color: var(--yellow);
 }
+
+.account > button {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.5rem 1.25rem;
+  background: var(--cherry);
+  color: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.account > button:hover:not(:disabled){
+      background: var(--red);
+}
+
+:is(.lesson-actions, .account, .page) > button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lesson-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+

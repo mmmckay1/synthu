@@ -77,8 +77,8 @@ export function Lesson({ lesson, nextLessonId, onComplete, alreadyCompleted, cha
         <Link className="back-link" to={`/courses/${lesson.chapterId}`}>Back to Chapter</Link>
         <h1>{chapterTitle}: Lesson {lesson.number}</h1>
             <p>{lesson.introText}</p>
-        {error && <p>{error}</p>}
-        <div className="row">
+        {error && <p className="error">{error}</p>}
+        <div className="lesson-actions">
             <button onClick={() => playPatch(lesson.targetPatch)}>Play Target</button>
             <button onClick={() => playPatch(patch)}>Play my patch</button>
             { !alreadyCompleted && <button onClick={() => void handleSubmit()} disabled={done || saving} >Submit</button> }
@@ -98,7 +98,7 @@ export function Lesson({ lesson, nextLessonId, onComplete, alreadyCompleted, cha
         )
         }
         {done && <p>{lesson.explanation}</p>}
-        {done && (nextLessonId !== null ? <Link to={`/courses/${lesson.chapterId}/${nextLessonId}`}>Next Lesson</Link> : <Link to="/courses">Back to Chapters</Link>)}
+        {done && (nextLessonId !== null ? <Link to={`/courses/${lesson.chapterId}/${nextLessonId}`}>Next Lesson</Link> : <Link to={`/courses/${lesson.chapterId}/quiz`}>Take the Quiz</Link>)}
     </>
     )
 }
