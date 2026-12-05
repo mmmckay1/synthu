@@ -16,7 +16,7 @@
 <br />
 <div align="center">
   <a href="https://github.com/mmmckay1/synthu">
-    <img src="web/public/logo.png" alt="Logo" width="80" height="80">
+    <img src="web/public/knob.svg" alt="Logo" width="80" height="80">
   </a>
 
 <h3 align="center">SynthU</h3>
