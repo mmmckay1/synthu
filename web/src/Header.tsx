@@ -1,3 +1,7 @@
+/**
+ * The SynthU title and navigation tabs.
+ * @module header
+ */
 import { Link, NavLink } from "react-router";
 
 export function Header (){

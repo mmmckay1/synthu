@@ -1,3 +1,7 @@
+/**
+ * React hook for the current Supabase login session.
+ * @module useSession
+ */
 import { useEffect, useState } from "react";
 import { type Session } from "@supabase/supabase-js";
 import { supabase } from "./supabase"

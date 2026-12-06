@@ -1,3 +1,7 @@
+/**
+ * Plays a fixed-length note of a patch, for the Play target and Play my patch buttons.
+ * @module audio/preview
+ */
 import { getAudioContext, getSynthBus } from "./context"
 import { noteOff, noteOn } from "./voice"
 import { type Patch } from "@synthu/shared"

@@ -1,3 +1,7 @@
+/**
+ * Converts knob position to values (linear and log) and back.
+ * @module audio/scale
+ */
 export function positionToLinear(position: number, min: number, max: number): number{
     return min + position*(max-min)
 }

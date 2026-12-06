@@ -1,3 +1,7 @@
+/**
+ * One lesson: play the target and your patch, submit, give up after 4 attempts, review mode.
+ * @module lesson
+ */
 import { lessonStartPatch, type LessonRecord, type Patch, type ScoreResult } from "@synthu/shared"
 import { useState } from "react"
 import { SynthPanel } from "./SynthPanel"

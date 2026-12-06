@@ -1,3 +1,7 @@
+/**
+ * Log in or sign up, and each chapter's progress, attempts, and quiz grade.
+ * @module profile
+ */
 import { AuthForm } from "./AuthForm";
 import { useSession } from "./useSession";
 import { supabase } from "./supabase";

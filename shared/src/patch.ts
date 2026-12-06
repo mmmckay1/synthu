@@ -1,3 +1,7 @@
+/**
+ * The Zod schema for a synth patch, with every parameter's range and default; the single source of truth for web and api.
+ * @module patch
+ */
 import {z} from "zod"
 
 export const WaveformSchema = z.enum(["sine","square","triangle","sawtooth"])

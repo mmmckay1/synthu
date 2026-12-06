@@ -1,3 +1,7 @@
+/**
+ * The home page.
+ * @module welcome
+ */
 export function Welcome() {
     return <><div className="page">
         <div className="about">

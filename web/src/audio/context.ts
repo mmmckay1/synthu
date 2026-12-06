@@ -1,3 +1,7 @@
+/**
+ * The shared AudioContext, the synth bus and the master volume.
+ * @module audio/context
+ */
 let audioCtx: AudioContext | null = null
 export function getAudioContext(): AudioContext {
     if (audioCtx === null){

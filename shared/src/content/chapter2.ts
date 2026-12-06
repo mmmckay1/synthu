@@ -1,3 +1,7 @@
+/**
+ * The Filter chapter's lessons and quiz.
+ * @module content/chapter2
+ */
 import type { Lesson } from "../lesson.js";
 import { DEFAULT_PATCH } from "../patch.js";
 import { type QuizQuestion } from "../quiz.js";

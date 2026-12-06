@@ -1,3 +1,7 @@
+/**
+ * Loads every chapter, lesson and quiz question from the shared content files into the database.
+ * @module db/seed
+ */
 import { db, client } from "./index.js"
 import { chapters, lessons, quizQuestions } from "./schema.js"
 import { CHAPTER_1, CHAPTER_1_LESSONS, CHAPTER_2, CHAPTER_2_LESSONS, CHAPTER_1_QUIZ, CHAPTER_2_QUIZ } from "@synthu/shared"

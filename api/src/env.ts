@@ -1,3 +1,8 @@
+/**
+ * Reads and checks the environment variables at startup, so a missing one fails fast with a clear error.
+ * @module env
+ */
+
 import { z } from "zod"
 
 export const EnvSchema = z.object({

@@ -1,3 +1,7 @@
+/**
+ * Draws the live waveform from an AnalyserNode.
+ * @module oscilloscope
+ */
 import { useEffect, useRef } from "react";
 import { getAnalyser } from "./audio/context";
 

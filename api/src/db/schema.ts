@@ -1,3 +1,7 @@
+/**
+ * The table definitions. The README's database diagram is drawn from this file.
+ * @module db/schema
+ */
 import { pgTable, uuid, text, integer, jsonb, unique, timestamp, real, boolean, index } from "drizzle-orm/pg-core"
 import { authUsers } from "drizzle-orm/supabase"
 import { type Patch } from "@synthu/shared"
