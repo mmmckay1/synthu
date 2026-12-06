@@ -16,6 +16,7 @@ export default function Knob ({ label, position, display, onChange, locked, high
             if (locked){
                 return
             }
+            e.preventDefault()
             e.currentTarget.setPointerCapture(e.pointerId)
             dragRef.current = { y: e.clientY, position: position}
 
