@@ -1,3 +1,7 @@
+/**
+ * Tells drizzle-kit where the schema is and where to write migrations.
+ * @module drizzle-config
+ */
 /// <reference types="node" />
 import { defineConfig } from "drizzle-kit"
 

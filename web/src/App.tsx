@@ -1,3 +1,7 @@
+/**
+ * The page routes.
+ * @module app
+ */
 import Freeplay  from './Freeplay.tsx'
 import { Routes, Route } from 'react-router'
 import { Header } from './Header.tsx'

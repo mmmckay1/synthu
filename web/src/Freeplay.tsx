@@ -1,3 +1,7 @@
+/**
+ * The freeplay synth page containing the SynthDude synth. Plays a note while 'a' or the button is held.
+ * @module freeplay
+ */
 import { DEFAULT_PATCH, type Patch} from "@synthu/shared";
 import { useRef, useState, useEffect, useCallback } from "react";
 import { noteOff, noteOn, updateVoice, type Voice } from "./audio/voice";

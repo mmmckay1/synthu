@@ -1,3 +1,7 @@
+/**
+ * The about page.
+ * @module about
+ */
 export function About() {
     return <><div className="page">
         <div className="about">

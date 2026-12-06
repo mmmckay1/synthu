@@ -1,3 +1,7 @@
+/**
+ * The knob and dropdown panel shared by every page; supports locked controls.
+ * @module synthpanel
+ */
 import Knob from "./Knob"
 import { FilterTypeSchema, WaveformSchema, type Patch} from "@synthu/shared"
 import { linearToPosition, logToPosition, positionToLinear, positionToLog } from "./audio/scale"

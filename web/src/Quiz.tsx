@@ -1,3 +1,7 @@
+/**
+ * A chapter quiz, one try per question, resumes at the first unanswered question.
+ * @module quiz
+ */
 import { useParams } from "react-router";
 import { useSession } from "./useSession";
 import { useState, useEffect } from "react";

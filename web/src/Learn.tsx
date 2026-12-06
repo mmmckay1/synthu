@@ -1,3 +1,7 @@
+/**
+ * Learn home, chapter pagesand which lessons to show; enforces the lesson locks.
+ * @module learn
+ */
 import { apiJson } from './api.ts'
 import { Lesson } from './Lesson.tsx'
 import { useEffect, useState } from 'react'

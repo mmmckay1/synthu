@@ -1,3 +1,8 @@
+/**
+ * ensureUser creates the user's row in the users table the first time they save anything.
+ * @module user
+ */
+
 import { db } from "./db/index.js"
 import { users } from "./db/schema.js"
 

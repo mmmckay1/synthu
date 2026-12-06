@@ -1,3 +1,7 @@
+/**
+ * A rotary knob controlled by vertical drag.
+ * @module knob
+ */
 import { useRef } from "react"
 
 export type KnobProps = {
