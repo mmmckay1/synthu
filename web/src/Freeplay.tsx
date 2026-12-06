@@ -57,11 +57,21 @@ export default function Freeplay(){
             }
         }
 
+        const onPointerDown = (e: PointerEvent) =>{
+            if (e.target instanceof HTMLSelectElement){
+                handleRelease()
+            }
+        }
+
         window.addEventListener('keydown', onKeyDown)
         window.addEventListener('keyup', onKeyUp)
+        window.addEventListener('pointerdown', onPointerDown)
+        window.addEventListener('blur', handleRelease)
         return ()=>{
             window.removeEventListener('keydown',onKeyDown)
             window.removeEventListener('keyup', onKeyUp)
+            window.removeEventListener('pointerdown', onPointerDown)
+            window.removeEventListener('blur', handleRelease)
         }
     } ,[handlePress, handleRelease])
 

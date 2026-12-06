@@ -25,6 +25,10 @@ export default function Knob ({ label, position, display, onChange, locked, high
             if (!start){
                 return
             }
+            if(e.buttons ===0){
+                dragRef.current = null
+                return
+            }
             const dy = start.y - e.clientY
             const next = start.position + dy / 200
             const cl = Math.min(1, Math.max(0, next))
@@ -35,8 +39,8 @@ export default function Knob ({ label, position, display, onChange, locked, high
         }
         return(
             <div className="knob" style={{opacity: locked? 0.4 : 1}}>
-                <svg width={56} height={56} viewBox="0 0 100 100" onPointerUp={handlePointerUp} onPointerMove={handlePointerMove} onPointerDown={handlePointerDown} style={{ touchAction: "none", cursor: locked? "not-allowed" : "ns-resize"}}>
-                    <circle cx={50} cy={50} r={40}className={highlight ? "knob-face highlight" : "knob-face"}/>
+                <svg width={56} height={56} viewBox="0 0 100 100" onPointerUp={handlePointerUp} onPointerCancel={handlePointerUp} onLostPointerCapture={handlePointerUp} onPointerMove={handlePointerMove} onPointerDown={handlePointerDown} style={{ touchAction: "none", cursor: locked? "not-allowed" : "ns-resize"}}>
+                    <circle cx={50} cy={50} r={40} className={highlight ? "knob-face highlight" : "knob-face"}/>
                     <line x1={50} y1={50} x2={50} y2={14}  strokeWidth={6} strokeLinecap="round" transform={`rotate(${angle} 50 50)`} className="knob-pointer"/>
                 </svg>
                 <div>{label}</div>
