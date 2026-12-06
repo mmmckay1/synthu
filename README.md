@@ -2,13 +2,7 @@
 <a id="readme-top"></a>
 
 <!-- PROJECT SHIELDS -->
-<!--
-*** I'm using markdown "reference style" links for readability.
-*** Reference links are enclosed in brackets [ ] instead of parentheses ( ).
-*** See the bottom of this document for the declaration of the reference variables
-*** for contributors-url, forks-url, etc. This is an optional, concise syntax you may use.
-*** https://www.markdownguide.org/basic-syntax/#reference-style-links
--->
+
 [![CI][ci-shield]][ci-url]
 [![Issues][issues-shield]][issues-url]
 
@@ -39,8 +33,9 @@
     <li>
       <a href="#about-the-project">About The Project</a>
       <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#screenshots">Screenshots</a></li>
         <li><a href="#built-with">Built With</a></li>
-        <li><a href="#features">Features</a></li>
       </ul>
     </li>
     <li>
@@ -53,6 +48,7 @@
       </ul>
     </li>
     <li><a href="#project-structure">Project Structure</a></li>
+    <li><a href="#database">Database</a></li>
     <li>
     <a href="#usage">Usage</a>
     <ul>
@@ -73,28 +69,50 @@
 
 [![Product Name Screen Shot][product-screenshot]](https://synthu.vercel.app)
 
-SynthU is a browser-based application that teaches beginning synthesis and sound design, geared towards those new to either subject. The home page consists of SynthDude, a basic subtractive synthesizer that the user is free to play around with and craft whatever sound they like. 
+SynthU is a browser-based application that teaches beginning synthesis and sound design, geared towards those new to either subject. The site opens to a Welcome page, meant to resemble a college acceptance letter. 
+The SynthDude page has a basic subtractive synthesizer that the user is free to play around with and craft whatever sound they like. 
 
 On the Learn page, users are able to work through interactive lessons after signing in. For each lesson, the topic is first explained. Then, the user listens to a target synth patch demonstrating the concept, and tries to change the unlocked parameter to match the correct value based on listening to the audio of the target patch. This serves two educational purposes. First, it teaches the function of each piece of a synth. Second, it builds ear training and sound recognition. For each lesson, the user has as many tries as they want to get it correct, but they are also allowed to give up after four attempts, and the answer is supplied to them. 
 
-Each chapter culminates in a short, graded quiz. Quizzes are similar to the lessons in terms of attempting to match the target patch, yet the user is allowed only one attempt. Grades are given upon completion, and all grades are available for viewing on the profile page. 
+Each chapter culminates in a short, graded quiz. Quizzes are similar to the lessons in terms of attempting to match the target patch, yet the user is allowed only one attempt. Grades are given upon completion, and all grades are available for viewing on the Profile page. 
 
 
-This is currently my capstone project for a master's in Software Engineering degree, but I hope that I can grow it into much more. Have fun, learn a lot, and welcome to SynthU!
+This is currently my capstone project for a master's degree in Software Engineering, but I hope that I can grow it into much more. Have fun, learn a lot, and welcome to SynthU!
 
 **Live site:** [synthu.vercel.app](https://synthu.vercel.app)
 
-SynthU currently utilizes the free tier of Render's API so it takes a little bit to wake up upon loading the Learn page. Expect to wait a minute or two.
+The API is hosted on Render's free tier, so it can take a minute to wake up the first time the Learn page loads.
 
 ### Features
-**Freeplay:** A fully playable subtractive synth with adjustable parameters and an oscilloscope to view the waveform.
+**SynthDude:** A playable subtractive synth (hold 'a' or press the button) with adjustable parameters and an oscilloscope to view the waveform.
 
-**Lessons:** Guided lessons that utilize ear training to teach aspects of the synth; uses specialized per-parameter scoring to show how close the attempt is to the target value.
+**Lessons:** Guided lessons that utilize ear training to teach aspects of the synth; each attempt gets per-parameter scoring that shows how close it is to the target value.
 
-**Quizzes:** Quizzes unlocked upon completion of all lessons in the chapter. Each quiz question allows one attempt, and is scored on the server.
+**Quizzes:** Quizzes are unlocked upon completion of all lessons in the chapter. Each quiz question allows one attempt and is scored on the server.
 
-**Progress Tracking:** Lesson completion status and quiz scores are shown on the Profile page.
+**Progress Tracking:** Lesson completion status, attempts, and quiz scores are shown on the Profile page.
 
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Screenshots
+
+
+**Welcome page**
+
+![Welcome page](docs/welcome.png)
+
+**Lesson result**
+
+![Lesson result](docs/lesson.png)
+
+**Chapter quiz**
+
+![Chapter quiz](docs/quiz.png)
+
+**Profile progress**
+
+![Profile progress](docs/profile.png)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -122,77 +140,77 @@ SynthU currently utilizes the free tier of Render's API so it takes a little bit
 
 ## Getting Started
 
-Follow these upcoming commands to get a local copy of SynthU running on your machine.
+Follow these steps to get a local copy of SynthU running on your machine.
 
 ### Prerequisites
 
-* npm (Including Node.js 24)
-* free Supabase project (including the database and Auth)
+* Node.js 24 (includes npm)
+* A free Supabase project (including the database and Auth)
 
 
 ### Installation
 
 1. Clone the repo
    
-
-```sh
+   ```sh
    git clone https://github.com/mmmckay1/synthu.git
    ```
 
-2. Install web, api, and shared from the repo root
+2. Install dependencies for web, api, and shared from the repo root
    
-  ```sh
+   ```sh
    npm ci
    ```
 
 3. Create the env files described in Environment Variables.
 
-4. First build shared so that web and api can use patch schema and scoring.
+4. First build shared so that web and api can use the patch schema and scoring.
    
-  ```sh
+   ```sh
    npm run build -w shared
    ```
 
-5. Use db:migrate to create the database tables from the drizzle, and db:seed to fill the tables with all chapters, lessons, etc.
+5. Use db:migrate to create the database tables from the Drizzle migrations, and db:seed to fill the tables with all chapters, lessons, and quizzes.
    
-  ```sh
+   ```sh
    npm run db:migrate -w api
    npm run db:seed -w api
    ```
 
-6. Use these to run the api and web in separate terminals.
-   
-  ```sh
+6. Run the API and web in separate terminals.
+    
+   ```sh
    npm run dev -w api
    npm run dev -w web
    ```
 
 ### Environment Variables
-Two files are needed, `api/.env` and `web/.env`.
+Two files are needed, `api/.env` and `web/.env`. Copy `api/.env.example` to `api/.env` and `web/.env.example` to `web/.env` 
+and fill in your own values.
 
 | Variable | File | Purpose |
 | --- | --- | --- |
 | `DATABASE_URL` | `api/.env` | Postgres connection string |
-| `SUPABASE_URL` | `api/.env` | Supabase project URL, api verifies login tokens |
+| `SUPABASE_URL` | `api/.env` | Supabase project URL, the API uses it to verify login tokens |
 | `CORS_ORIGINS` | `api/.env` | Comma-separated list of frontend URLs allowed to call the API |
 | `VITE_API_URL` | `web/.env` | Base URL the web app calls for the API |
-| `VITE_SUPABASE_URL` | `web/.env` | Same as above Supabase URL, browser client uses for login/sign up |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | `web/.env` | Lets client talk to Supabase Auth |
+| `VITE_SUPABASE_URL` | `web/.env` | Same as above Supabase URL, browser client uses it for login/sign up |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | `web/.env` | Public key that lets the browser talk to Supabase Auth |
 
 
 ### Scripts
 | Command | What it does |
 | --- | --- |
-| npm run lint | Lints all three workspaces |
-| npm test | Runs all tests |
-| npm run build | Builds shared, api, then web |
-| npm run dev -w web | Starts the Vite dev server |
-| npm run dev -w api | Starts the Api in dev mode |
-| npm run db:generate -w api | Creates a migration from the schema changes |
-| npm run db:migrate -w api | Applies migration to the database |
-| npm run db:seed -w api | Loads chapters, lessons, and quizzes |
+| `npm run lint` | Lints all three workspaces |
+| `npm test` | Runs all tests |
+| `npm run build` | Builds shared, api, then web |
+| `npm run dev -w web` | Starts the Vite dev server |
+| `npm run dev -w api` | Starts the API in dev mode |
+| `npm run db:generate -w api` | Creates a migration from the schema changes |
+| `npm run db:migrate -w api` | Applies migrations to the database |
+| `npm run db:seed -w api` | Loads chapters, lessons, and quizzes |
 
--w runs the script in the specified workspace.
+`-w` runs the script in the specified workspace.
 
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -214,6 +232,7 @@ synthu/
 │           ├── index.ts        # database connection
 │           ├── schema.ts       # table definitions
 │           └── seed.ts         # loads chapters, lessons, and quizzes
+├── docs/                       # screenshots
 ├── shared/                     # code used by both web and api
 │   └── src/
 │       ├── patch.ts            # synth patch schema (Zod)
@@ -223,32 +242,104 @@ synthu/
 │       ├── content/            # chapter 1 and 2 lessons and quizzes
 │       └── *.test.ts           # Vitest unit tests
 ├── web/                        # React frontend (deployed on Vercel)
-│   ├── public/                 # logo and screenshot
+│   ├── public/                 # favicon
 │   └── src/
 │       ├── audio/              # Web Audio synth engine (voice, context, preview)
-│       ├── Freeplay.tsx        # home page synth
+│       ├── Freeplay.tsx        # SynthDude synth page
 │       ├── Learn.tsx           # chapters and lesson list
 │       ├── Lesson.tsx          # single lesson
 │       ├── Quiz.tsx            # chapter quiz
 │       ├── Profile.tsx         # progress and grades
 │       ├── SynthPanel.tsx      # knob panel used by every page
 │       ├── Oscilloscope.tsx    # waveform display
+│       ├── Welcome.tsx         # home page
+│       ├── About.tsx           # about page
+│       ├── Header.tsx          # title and navigation tabs
 │       └── ...                 # other components and helpers
 ├── package.json                # npm workspaces root
 ├── tsconfig.base.json          # shared TypeScript settings
 └── vercel.json                 # SPA routing on Vercel
 ```
 
-SynthU is a monorepo, so shared is used by both web and api (hence the name). Therefore, lesson and scoring content is defined once and server and browser both use that.
+SynthU is a monorepo with three npm workspaces. Shared is used by both web and api (hence the name), so the lesson and scoring content is defined once and the server and browser both use that.
+
+### Database
+
+The database runs on Supabase Postgres, and the tables are defined with Drizzle in `api/src/db/schema.ts`. Lesson completion and quiz grades are not stored; they are derived from the attempts and quiz answers.
+
+```mermaid
+erDiagram
+    AUTH_USERS ||--|| USERS : "has profile"
+    USERS ||--o{ ATTEMPTS : makes
+    USERS ||--o{ QUIZ_ANSWERS : submits
+    CHAPTERS ||--o{ LESSONS : contains
+    CHAPTERS ||--o{ QUIZ_QUESTIONS : contains
+    LESSONS ||--o{ ATTEMPTS : "attempted in"
+    QUIZ_QUESTIONS ||--o{ QUIZ_ANSWERS : "answered in"
+
+    AUTH_USERS {
+        uuid id PK "managed by Supabase Auth"
+    }
+    USERS {
+        uuid user_id PK, FK "deleted with the auth user"
+        text username UK
+    }
+    CHAPTERS {
+        int chapter_id PK
+        text title
+        int number UK
+        text intro_text
+    }
+    LESSONS {
+        int lesson_id PK
+        int chapter_id FK
+        jsonb target_patch
+        jsonb unlocked_parameters
+        text title
+        text intro_text
+        text explanation
+        int number "unique per chapter"
+        jsonb start_patch "nullable"
+    }
+    ATTEMPTS {
+        int attempt_id PK
+        uuid user_id FK
+        int lesson_id FK
+        jsonb submitted_patch
+        real score
+        boolean passed
+        boolean gave_up "default false"
+        timestamptz submitted_at
+    }
+    QUIZ_QUESTIONS {
+        int question_id PK
+        int chapter_id FK
+        jsonb target_patch
+        jsonb unlocked_parameters
+        int number "unique per chapter"
+        jsonb start_patch "nullable"
+    }
+    QUIZ_ANSWERS {
+        int answer_id PK
+        uuid user_id FK
+        int question_id FK
+        jsonb submitted_patch
+        real score
+        boolean passed
+        timestamptz submitted_at
+    }
+```
+
+One answer per user per question is enforced by a unique constraint on (user_id, question_id), which is how quizzes allow only one attempt.
+
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- USAGE EXAMPLES -->
 
 ## Usage
 
-As previously stated, there are two main uses.  First, the user can load the freeplay synth and change the parameters to shape the sound however they like. This is for entertainment or self-education purposes. Second, a user can login and work through the lessons and quizzes in the chapters to learn about how sound design on a synthesizer works. Each lesson explains a concept, then has a target patch that demonstrates it. The user changes the unlocked parameter in order to match the target patch by ear. They are given as many tries as they want. After four attempts, they are allowed to "give up", and the answer is given to them. Quizzes work the same way, yet users are allowed only one attempt per question. The quizzes are then graded based upon how close the submitted parameter value is to the target value.
-
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+There are two main uses. First, the user can open the freeplay synth tab (SynthDude) and change the parameters to shape the sound however they like. This is for entertainment or self-education purposes. Second, a user can log in and work through the lessons and quizzes in the chapters to learn about how sound design on a synthesizer works. Each lesson explains a concept, then has a target patch that demonstrates it. The user changes the unlocked parameter in order to match the target patch by ear. They are given as many tries as they want. After four attempts, they are allowed to "give up", and the answer is given to them. Quizzes work the same way, yet users are allowed only one attempt per question. The quizzes are then graded based upon how close the submitted parameter value is to the target value.
 
 <!-- HOW SCORING WORKS -->
 
@@ -273,19 +364,28 @@ Each parameter type has its own tolerance rule:
 * **Lessons** are passed when every graded parameter is a match.
 * **Quizzes** are scored on the server. A question is passed when the overall score (the average of the parameter scores, out of 100) is at least 80 and no exact-match parameter is wrong. The chapter grade is the average of the question scores.
 
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+
 <!-- TESTING&CI -->
 
 ## Testing and CI
 
-The test files contain Vitest unit tests for scoring, lessons, and quizzes (npm test). GitHub actions runs lint, build, and test on every push and pull request.
+The `shared/src/*.test.ts` test files contain Vitest unit tests for scoring, lessons, and quizzes. Run them with `npm test`. GitHub Actions runs lint, build, and test on every push and pull request.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 
 <!-- DEPLOYMENT -->
 
 ## Deployment
 
-* Web on Vercel
-* API on Render (free tier)
+* Web on Vercel [synthu.vercel.app](https://synthu.vercel.app) deploys automatically from main
+* API on Render free tier, health check [synthu.onrender.com/health](https://synthu.onrender.com/health). Deploys automatically from main.
 * Database and Auth on Supabase 
+
+Environment variables are set in each host's dashboard, not the repo.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -293,12 +393,10 @@ The test files contain Vitest unit tests for scoring, lessons, and quizzes (npm 
 
 ## Roadmap
 
-* [ ] Add more chapters, lessons, and quizzes to greater encompass all aspects of synthesizers.
-* [ ] Add more personalization and data to profile page.
-* [ ] Add midi input to SynthDude
-* [ ] Add spectrum analyser
-
-See the [open issues](https://github.com/mmmckay1/synthu/issues) for a full list of proposed features (and known issues).
+* [ ] Add more chapters, lessons, and quizzes to cover more aspects of synthesis
+* [ ] Add more personalization and data to Profile page
+* [ ] Add MIDI input to SynthDude
+* [ ] Add spectrum analyzer
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -316,7 +414,7 @@ Project Link: [https://github.com/mmmckay1/synthu](https://github.com/mmmckay1/s
 
 ## Acknowledgments
 
-* Thanks to othneildrew for hosting the template that I used for this README on their github repo.
+* Thanks to othneildrew for hosting the Best-README-Template I used for this README.
 * Thanks to my wife for her constant support during this master's program.
 * Thanks to all my musician friends for pushing me to be a better musician and explaining these concepts to me all those years ago.
 
@@ -324,22 +422,11 @@ Project Link: [https://github.com/mmmckay1/synthu](https://github.com/mmmckay1/s
 
 <!-- MARKDOWN LINKS & IMAGES -->
 <!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-[contributors-shield]: https://img.shields.io/github/contributors/mmmckay1/synthu.svg?style=for-the-badge
-[contributors-url]: https://github.com/mmmckay1/synthu/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/mmmckay1/synthu.svg?style=for-the-badge
-[forks-url]: https://github.com/mmmckay1/synthu/network/members
-[stars-shield]: https://img.shields.io/github/stars/mmmckay1/synthu.svg?style=for-the-badge
-[stars-url]: https://github.com/mmmckay1/synthu/stargazers
 [issues-shield]: https://img.shields.io/github/issues/mmmckay1/synthu.svg?style=for-the-badge
 [issues-url]: https://github.com/mmmckay1/synthu/issues
 [ci-shield]: https://github.com/mmmckay1/synthu/actions/workflows/ci.yml/badge.svg
 [ci-url]: https://github.com/mmmckay1/synthu/actions/workflows/ci.yml
-[license-shield]: https://img.shields.io/github/license/mmmckay1/synthu.svg?style=for-the-badge
-[license-url]: https://github.com/mmmckay1/synthu/blob/master/LICENSE.txt
-[linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
-[linkedin-url]: https://linkedin.com/in/linkedin_username
-[product-screenshot]: web/public/FreeplayScreenshot.png
-<!-- Shields.io badges. You can a comprehensive list with many more badges at: https://github.com/inttter/md-badges -->
+[product-screenshot]: docs/synthdude.png
 [React.js]: https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
 [React-url]: https://reactjs.org/
 [TypeScript]: https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white
